@@ -1,0 +1,604 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b23">
+  <title>تِبيان | رفيق حفظ القرآن</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg: #f5f4ee;
+      --green: #102b23;
+      --green2: #1c4437;
+      --gold: #c9a45c;
+      --text: #1c2923;
+      --muted: #7c857e;
+      --white: #fffefa;
+      --line: #e8e7df;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+      padding-bottom: 90px;
+    }
+
+    button, select {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .app {
+      max-width: 520px;
+      margin: auto;
+      min-height: 100vh;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top {
+      background: var(--green);
+      color: white;
+      padding: 27px 22px 30px;
+      border-radius: 0 0 28px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top::before {
+      content: "";
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border: 1px solid rgba(201,164,92,.15);
+      border-radius: 50%;
+      left: -90px;
+      top: -90px;
+    }
+
+    .top::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border: 1px solid rgba(201,164,92,.12);
+      border-radius: 50%;
+      left: -60px;
+      top: -60px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-mark {
+      width: 43px;
+      height: 43px;
+      border: 1px solid var(--gold);
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-family: 'Amiri', serif;
+      font-size: 25px;
+    }
+
+    .brand-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: .3px;
+    }
+
+    .brand-sub {
+      color: #c6d0c8;
+      font-size: 10px;
+      margin-top: -4px;
+    }
+
+    .date {
+      color: #d3d9d2;
+      font-size: 11px;
+    }
+
+    .welcome {
+      margin-top: 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .welcome small {
+      color: #d6c08f;
+      font-size: 12px;
+    }
+
+    .welcome h1 {
+      font-size: 25px;
+      line-height: 1.7;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .welcome p {
+      color: #c6d0c8;
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
+    .content {
+      padding: 20px 17px;
+    }
+
+    .daily-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      margin-top: -2px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .small-label {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .progress-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: conic-gradient(var(--gold) 0deg, #eae8df 0deg);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .progress-circle::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      background: var(--white);
+    }
+
+    .progress-circle span {
+      position: relative;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .progress-info {
+      flex: 1;
+    }
+
+    .progress-info strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .progress-info p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 4px;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: #eeece4;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--gold);
+      border-radius: 10px;
+      transition: width .3s;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 25px 2px 13px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+
+    .quick-card {
+      border: 1px solid var(--line);
+      background: var(--white);
+      border-radius: 17px;
+      padding: 17px 14px;
+      text-align: right;
+      transition: transform .2s, border .2s;
+    }
+
+    .quick-card:active {
+      transform: scale(.98);
+    }
+
+    .quick-icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #edf1e9;
+      color: var(--green2);
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .quick-card h3 {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .quick-card p {
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 5px;
+      line-height: 1.8;
+    }
+
+    .memorize-card {
+      background: var(--green);
+      color: white;
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 23px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .memorize-card::after {
+      content: "۞";
+      position: absolute;
+      left: 13px;
+      bottom: -25px;
+      color: rgba(201,164,92,.12);
+      font-size: 110px;
+      line-height: 1;
+    }
+
+    .memorize-card .eyebrow {
+      color: #d6c08f;
+      font-size: 11px;
+    }
+
+    .memorize-card h2 {
+      font-size: 19px;
+      margin-top: 7px;
+    }
+
+    .memorize-card p {
+      color: #c6d0c8;
+      font-size: 11px;
+      margin-top: 5px;
+    }
+
+    .memorize-card button {
+      background: var(--gold);
+      color: var(--green);
+      border: 0;
+      border-radius: 11px;
+      padding: 10px 17px;
+      margin-top: 16px;
+      font-weight: 800;
+      font-size: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .quote {
+      text-align: center;
+      padding: 24px 12px 10px;
+      color: var(--green2);
+    }
+
+    .quote .ornament {
+      color: var(--gold);
+      font-size: 20px;
+    }
+
+    .quote p {
+      font-family: 'Amiri', serif;
+      font-size: 20px;
+      line-height: 1.8;
+      margin-top: 5px;
+    }
+
+    .quote small {
+      display: block;
+      color: var(--muted);
+      font-family: 'Cairo', sans-serif;
+      font-size: 10px;
+      margin-top: 5px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(520px, 100%);
+      background: rgba(255,254,250,.96);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 7px calc(10px + env(safe-area-inset-bottom));
+      z-index: 10;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-item {
+      border: 0;
+      background: transparent;
+      color: #8a928b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      min-width: 58px;
+    }
+
+    .nav-item span {
+      font-size: 19px;
+    }
+
+    .nav-item.active {
+      color: var(--green2);
+      font-weight: 800;
+    }
+
+    .nav-item.active span {
+      color: var(--gold);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 85px;
+      left: 50%;
+      transform: translate(-50%, 20px);
+      background: var(--green);
+      color: white;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 12px;
+      opacity: 0;
+      transition: .25s;
+      z-index: 20;
+      width: max-content;
+      max-width: 90%;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (min-width: 600px) {
+      body {
+        padding: 25px 0;
+      }
+
+      .app {
+        border-radius: 28px;
+        box-shadow: 0 15px 60px rgba(16,43,35,.08);
+      }
+
+      .bottom-nav {
+        bottom: 25px;
+        border-radius: 0 0 28px 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-mark">ت</div>
+          <div>
+            <div class="brand-name">تِبيان</div>
+            <div class="brand-sub">رفيق رحلتك مع القرآن</div>
+          </div>
+        </div>
+        <div class="date" id="today"></div>
+      </div>
+
+      <div class="welcome">
+        <small>بسم الله نبدأ</small>
+        <h1>أهلًا بك في رحلتك<br>مع كتاب الله</h1>
+        <p>خطوة ثابتة كل يوم، وأثر يبقى في القلب.</p>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="daily-card">
+        <div class="section-head">
+          <h2>إنجاز اليوم</h2>
+          <span class="small-label">وردك اليومي</span>
+        </div>
+
+        <div class="progress-row">
+          <div class="progress-circle" id="progressCircle">
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-info">
+            <strong id="progressTitle">ابدأ وردك اليوم</strong>
+            <p id="progressText">أنجز أول جلسة لتتابع تقدمك</p>
+          </div>
+        </div>
+
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <h2 class="section-title">ماذا تريد أن تفعل؟</h2>
+
+      <div class="quick-grid">
+        <button class="quick-card" onclick="showMessage('قريبًا ستبدأ جلسة الحفظ من اختيارك.')">
+          <div class="quick-icon">۞</div>
+          <h3>جلسة حفظ</h3>
+          <p>احفظ جديدك بتدرّج وإتقان</p>
+        </button>
+
+        <button class="quick-card" onclick="showMessage('قريبًا ستبدأ جلسة التسميع والمراجعة.')">
+          <div class="quick-icon">◉</div>
+          <h3>تسميع ومراجعة</h3>
+          <p>راجع محفوظك وثبّت الآيات</p>
+        </button>
+
+        <button class="quick-card" onclick="showMessage('طريقة الحصون الخمسة ستكون ضمن أدوات الحفظ.')">
+          <div class="quick-icon">▤</div>
+          <h3>الحصون الخمسة</h3>
+          <p>نظام متكامل لتثبيت القرآن</p>
+        </button>
+
+        <button class="quick-card" onclick="showMessage('قريبًا ستتمكن من متابعة خطتك اليومية.')">
+          <div class="quick-icon">✦</div>
+          <h3>خطتي اليومية</h3>
+          <p>نظّم وردك وتابع إنجازك</p>
+        </button>
+      </div>
+
+      <div class="memorize-card">
+        <div class="eyebrow">وردك القادم</div>
+        <h2>افتح مصحفك وابدأ</h2>
+        <p>خير الأعمال ما داوم عليه صاحبه.</p>
+        <button onclick="completeSession()">أنجزت جلسة اليوم</button>
+      </div>
+
+      <div class="quote">
+        <div class="ornament">۞</div>
+        <p>وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ</p>
+        <small>سورة القمر · 17</small>
+      </div>
+    </section>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" onclick="setActive(this,'الرئيسية')">
+        <span>⌂</span>الرئيسية
+      </button>
+      <button class="nav-item" onclick="setActive(this,'المصحف')">
+        <span>▤</span>المصحف
+      </button>
+      <button class="nav-item" onclick="setActive(this,'الحفظ')">
+        <span>۞</span>الحفظ
+      </button>
+      <button class="nav-item" onclick="setActive(this,'إحصائياتي')">
+        <span>▥</span>إنجازاتي
+      </button>
+    </nav>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const today = new Date();
+
+    document.getElementById("today").textContent =
+      today.toLocaleDateString("ar-EG", {
+        weekday: "long",
+        day: "numeric",
+        month: "long"
+      });
+
+    let sessions = Number(localStorage.getItem("tibyanSessions") || 0);
+
+    function updateProgress() {
+      const percent = Math.min(sessions * 25, 100);
+
+      document.getElementById("progressPercent").textContent = percent + "%";
+      document.getElementById("progressFill").style.width = percent + "%";
+      document.getElementById("progressCircle").style.background =
+        `conic-gradient(var(--gold) ${percent * 3.6}deg, #eae8df 0deg)`;
+
+      document.getElementById("progressTitle").textContent =
+        sessions ? "أحسنت، واصل طريقك" : "ابدأ وردك اليوم";
+
+      document.getElementById("progressText").textContent =
+        sessions + " من 4 جلسات مكتملة";
+    }
+
+    function completeSession() {
+      if (sessions < 4) sessions++;
+      localStorage.setItem("tibyanSessions", sessions);
+      updateProgress();
+      showMessage("بارك الله فيك، تم تسجيل إنجازك.");
+    }
+
+    function showMessage(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2600);
+    }
+
+    function setActive(button, section) {
+      document.querySelectorAll(".nav-item").forEach(item => {
+        item.classList.remove("active");
+      });
+
+      button.classList.add("active");
+      showMessage("قسم " + section + " قيد التجهيز.");
+    }
+
+    updateProgress();
+  </script>
+</body>
+  </html>
+  
